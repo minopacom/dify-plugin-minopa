@@ -7,7 +7,7 @@
 
 ## Description
 
-[Minopa](https://minopa.com) is a social media management platform. This plugin lets Dify agents, chatflows and workflows draft, schedule and publish posts to Instagram, TikTok, Threads, Facebook Pages, X, LinkedIn, Pinterest and YouTube, upload images and videos to the Minopa media library, and read post analytics.
+[Minopa](https://minopa.com/?utm_source=dify-plugin&utm_medium=readme) is a social media management platform. This plugin lets Dify agents, chatflows and workflows draft, schedule and publish posts to Instagram, TikTok, Threads, Facebook Pages, X, LinkedIn, Pinterest and YouTube, upload images and videos to the Minopa media library, and read post analytics.
 
 ## Tools
 
@@ -28,7 +28,7 @@ Create Post saves a **draft** by default. Agents only publish when you ask them 
 
 ## Setup
 
-1. Create a Minopa account at [minopa.com](https://minopa.com) (there is a free plan) and connect at least one social account.
+1. [Create a free Minopa account](https://minopa.com/en/signup?utm_source=dify-plugin&utm_medium=readme) and connect at least one social account.
 2. In Minopa, open **Developers → API Keys** and create a key. Give it the scopes your app needs: posts, media and analytics.
 3. In Dify, open **Plugins → Minopa → Authorize** and paste the API key. Leave **API Base URL** as `https://api.minopa.com`.
 
@@ -67,4 +67,4 @@ See [PRIVACY.md](PRIVACY.md) and the [Minopa privacy policy](https://minopa.com/
 
 - Email: [info@minopa.com](mailto:info@minopa.com)
 - Issues: https://github.com/minopacom/dify-plugin-minopa/issues
-- Minopa also offers a remote MCP server for AI assistants: [minopa.com/en/mcp](https://minopa.com/en/mcp)
+- Minopa also offers a remote MCP server for AI assistants: [minopa.com/en/mcp](https://minopa.com/en/mcp?utm_source=dify-plugin&utm_medium=readme)
