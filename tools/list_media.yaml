@@ -1,0 +1,51 @@
+identity:
+  name: list_media
+  author: minopa
+  label:
+    en_US: List Media
+description:
+  human:
+    en_US: List files in the media library, or get one file by ID.
+  llm: 'Lists media in the Minopa library (newest first), or returns one item when media_id is given. Check processingStatus:
+    only PROCESSED media can be used in posts.'
+parameters:
+- name: media_id
+  type: string
+  required: false
+  label:
+    en_US: Media ID
+  human_description:
+    en_US: Get only this media item.
+  llm_description: Get only this media item.
+  form: llm
+- name: mime_type
+  type: string
+  required: false
+  label:
+    en_US: MIME Type
+  human_description:
+    en_US: Only files of this type, for example image/jpeg or video/mp4.
+  llm_description: Only files of this type, for example image/jpeg or video/mp4.
+  form: llm
+- name: folder_id
+  type: string
+  required: false
+  label:
+    en_US: Folder ID
+  human_description:
+    en_US: Only files in this folder.
+  llm_description: Only files in this folder.
+  form: llm
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+  human_description:
+    en_US: Maximum number of files to return (up to 500).
+  llm_description: Maximum number of files to return (up to 500).
+  form: llm
+  default: 20
+extra:
+  python:
+    source: tools/list_media.py

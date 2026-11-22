@@ -1,0 +1,161 @@
+identity:
+  name: create_post
+  author: minopa
+  label:
+    en_US: Create Post
+description:
+  human:
+    en_US: Save a draft, schedule a post, or publish it now on one social account.
+  llm: 'Creates a social media post on one connected account. Default is a draft; set when=schedule with scheduled_time, or
+    when=now to publish immediately. Only publish (when=now) if the user clearly asked to publish. Media must be uploaded
+    first (Upload Media) and passed as media_ids. Platform rules: TikTok needs privacy; YouTube needs a video, title, privacy
+    and made_for_kids; Pinterest needs board_id and an image. If the API returns a validation error, fix only the named fields
+    and retry once.'
+parameters:
+- name: account_id
+  type: string
+  required: true
+  label:
+    en_US: Social Account ID
+  human_description:
+    en_US: ID of the connected social account. Get it from the List Social Accounts tool.
+  llm_description: ID of the connected social account. Get it from the List Social Accounts tool.
+  form: llm
+- name: post_type
+  type: string
+  required: true
+  label:
+    en_US: Post Type
+  human_description:
+    en_US: 'Instagram: POST, REEL, STORY. TikTok: VIDEO, PHOTO. Threads: TEXT, IMAGE, VIDEO. Facebook Page: TEXT, PHOTO, REEL,
+      STORY. X: TEXT, IMAGE, VIDEO. LinkedIn: TEXT, IMAGE, VIDEO, ARTICLE. YouTube: VIDEO, SHORT. Pinterest: IMAGE, VIDEO.'
+  llm_description: 'Instagram: POST, REEL, STORY. TikTok: VIDEO, PHOTO. Threads: TEXT, IMAGE, VIDEO. Facebook Page: TEXT,
+    PHOTO, REEL, STORY. X: TEXT, IMAGE, VIDEO. LinkedIn: TEXT, IMAGE, VIDEO, ARTICLE. YouTube: VIDEO, SHORT. Pinterest: IMAGE,
+    VIDEO.'
+  form: llm
+- name: caption
+  type: string
+  required: false
+  label:
+    en_US: Caption
+  human_description:
+    en_US: Post text. For YouTube it is used as the video description.
+  llm_description: Post text. For YouTube it is used as the video description.
+  form: llm
+- name: media_ids
+  type: string
+  required: false
+  label:
+    en_US: Media IDs
+  human_description:
+    en_US: Comma-separated IDs of processed media from the Minopa media library.
+  llm_description: Comma-separated IDs of processed media from the Minopa media library.
+  form: llm
+- name: when
+  type: select
+  required: false
+  label:
+    en_US: When
+  human_description:
+    en_US: draft saves without scheduling, schedule publishes at scheduled_time, now publishes right away.
+  llm_description: draft saves without scheduling, schedule publishes at scheduled_time, now publishes right away.
+  form: llm
+  options:
+  - value: draft
+    label:
+      en_US: Save as draft
+  - value: schedule
+    label:
+      en_US: Schedule
+  - value: now
+    label:
+      en_US: Publish now
+  default: draft
+- name: scheduled_time
+  type: string
+  required: false
+  label:
+    en_US: Scheduled Time
+  human_description:
+    en_US: ISO 8601 date-time with time zone, for example 2026-12-01T09:00:00+01:00. Required when When is Schedule.
+  llm_description: ISO 8601 date-time with time zone, for example 2026-12-01T09:00:00+01:00. Required when When is Schedule.
+  form: llm
+- name: title
+  type: string
+  required: false
+  label:
+    en_US: Title
+  human_description:
+    en_US: Title. Required for YouTube; optional for Pinterest and LinkedIn articles.
+  llm_description: Title. Required for YouTube; optional for Pinterest and LinkedIn articles.
+  form: llm
+- name: link
+  type: string
+  required: false
+  label:
+    en_US: Link
+  human_description:
+    en_US: Link to attach (Pinterest destination link, Facebook link, Threads link attachment, LinkedIn article URL).
+  llm_description: Link to attach (Pinterest destination link, Facebook link, Threads link attachment, LinkedIn article URL).
+  form: llm
+- name: tags
+  type: string
+  required: false
+  label:
+    en_US: Tags
+  human_description:
+    en_US: Comma-separated tags (YouTube, Pinterest).
+  llm_description: Comma-separated tags (YouTube, Pinterest).
+  form: llm
+- name: board_id
+  type: string
+  required: false
+  label:
+    en_US: Pinterest Board ID
+  human_description:
+    en_US: Pinterest board ID. Required for Pinterest posts.
+  llm_description: Pinterest board ID. Required for Pinterest posts.
+  form: llm
+- name: privacy
+  type: string
+  required: false
+  label:
+    en_US: Privacy
+  human_description:
+    en_US: TikTok privacy level (PUBLIC_TO_EVERYONE, MUTUAL_FOLLOW_FRIENDS, FOLLOWER_OF_CREATOR, SELF_ONLY) or YouTube privacy
+      status (public, unlisted, private). Required for TikTok and YouTube.
+  llm_description: TikTok privacy level (PUBLIC_TO_EVERYONE, MUTUAL_FOLLOW_FRIENDS, FOLLOWER_OF_CREATOR, SELF_ONLY) or YouTube
+    privacy status (public, unlisted, private). Required for TikTok and YouTube.
+  form: llm
+- name: made_for_kids
+  type: boolean
+  required: false
+  label:
+    en_US: 'YouTube: Made for Kids'
+  human_description:
+    en_US: Whether the YouTube video is made for kids. Required for YouTube.
+  llm_description: Whether the YouTube video is made for kids. Required for YouTube.
+  form: llm
+- name: alt_text
+  type: string
+  required: false
+  label:
+    en_US: Alt Text
+  human_description:
+    en_US: Alt text for the images (Instagram, Threads, Pinterest).
+  llm_description: Alt text for the images (Instagram, Threads, Pinterest).
+  form: llm
+- name: platform_fields
+  type: string
+  required: false
+  label:
+    en_US: Extra Platform Fields (JSON)
+  human_description:
+    en_US: 'Any other platform field as a JSON object, for example {"shareToFeed": true}. See the Minopa API reference for
+      field names.'
+  llm_description: 'Any other platform field as a JSON object, for example {"shareToFeed": true}. See the Minopa API reference
+    for field names.'
+  form: llm
+extra:
+  python:
+    source: tools/create_post.py

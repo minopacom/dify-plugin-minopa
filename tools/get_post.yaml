@@ -1,0 +1,23 @@
+identity:
+  name: get_post
+  author: minopa
+  label:
+    en_US: Get Post
+description:
+  human:
+    en_US: Get a post with its status, fields and media.
+  llm: Gets one post by ID, including status (draft, scheduled, publishing, published, rejected), statusReason, platform fields
+    and the published link. Use it to check if a publish finished.
+parameters:
+- name: post_id
+  type: string
+  required: true
+  label:
+    en_US: Post ID
+  human_description:
+    en_US: ID of the post.
+  llm_description: ID of the post.
+  form: llm
+extra:
+  python:
+    source: tools/get_post.py

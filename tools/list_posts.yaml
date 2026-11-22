@@ -1,0 +1,66 @@
+identity:
+  name: list_posts
+  author: minopa
+  label:
+    en_US: List Posts
+description:
+  human:
+    en_US: List posts, filtered by status, social account or text.
+  llm: Lists Minopa posts, newest first. Filter by status, account_id or a search text.
+parameters:
+- name: status
+  type: select
+  required: false
+  label:
+    en_US: Status
+  human_description:
+    en_US: Only posts with this status.
+  llm_description: Only posts with this status.
+  form: llm
+  options:
+  - value: draft
+    label:
+      en_US: Draft
+  - value: scheduled
+    label:
+      en_US: Scheduled
+  - value: publishing
+    label:
+      en_US: Publishing
+  - value: published
+    label:
+      en_US: Published
+  - value: rejected
+    label:
+      en_US: Rejected
+- name: account_id
+  type: string
+  required: false
+  label:
+    en_US: Social Account ID
+  human_description:
+    en_US: Only posts of this social account.
+  llm_description: Only posts of this social account.
+  form: llm
+- name: search
+  type: string
+  required: false
+  label:
+    en_US: Search
+  human_description:
+    en_US: Text to search in captions and titles.
+  llm_description: Text to search in captions and titles.
+  form: llm
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+  human_description:
+    en_US: Maximum number of posts to return (up to 500).
+  llm_description: Maximum number of posts to return (up to 500).
+  form: llm
+  default: 20
+extra:
+  python:
+    source: tools/list_posts.py

@@ -1,0 +1,23 @@
+identity:
+  name: publish_post
+  author: minopa
+  label:
+    en_US: Publish Post
+description:
+  human:
+    en_US: Publish a draft, scheduled or rejected post right away.
+  llm: Publishes an existing post now. This posts publicly on the social network and cannot be undone, so only call it when
+    the user explicitly asked to publish. Publishing is asynchronous; check the result with Get Post.
+parameters:
+- name: post_id
+  type: string
+  required: true
+  label:
+    en_US: Post ID
+  human_description:
+    en_US: ID of the post to publish.
+  llm_description: ID of the post to publish.
+  form: llm
+extra:
+  python:
+    source: tools/publish_post.py

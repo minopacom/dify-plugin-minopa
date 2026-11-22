@@ -1,0 +1,22 @@
+identity:
+  name: delete_post
+  author: minopa
+  label:
+    en_US: Delete Post
+description:
+  human:
+    en_US: Delete a post from Minopa.
+  llm: Deletes a post from Minopa. Only call it when the user asked to delete the post.
+parameters:
+- name: post_id
+  type: string
+  required: true
+  label:
+    en_US: Post ID
+  human_description:
+    en_US: ID of the post to delete.
+  llm_description: ID of the post to delete.
+  form: llm
+extra:
+  python:
+    source: tools/delete_post.py

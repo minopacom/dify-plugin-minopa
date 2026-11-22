@@ -1,0 +1,127 @@
+identity:
+  name: get_analytics
+  author: minopa
+  label:
+    en_US: Get Analytics
+description:
+  human:
+    en_US: Get an analytics overview, top posts, best times to post, or the metrics of one post.
+  llm: Reads Minopa analytics. report=overview gives totals for views, engagement and followers; top_posts ranks posts; best_times
+    gives the hours and days with most engagement; post_metrics gives the metrics of one post (needs post_id). Dates are YYYY-MM-DD.
+parameters:
+- name: report
+  type: select
+  required: true
+  label:
+    en_US: Report
+  human_description:
+    en_US: Which report to get.
+  llm_description: Which report to get.
+  form: llm
+  options:
+  - value: overview
+    label:
+      en_US: Overview
+  - value: top_posts
+    label:
+      en_US: Top posts
+  - value: best_times
+    label:
+      en_US: Best times to post
+  - value: post_metrics
+    label:
+      en_US: Metrics of one post
+  default: overview
+- name: post_id
+  type: string
+  required: false
+  label:
+    en_US: Post ID
+  human_description:
+    en_US: Post ID, for the post_metrics report.
+  llm_description: Post ID, for the post_metrics report.
+  form: llm
+- name: from_date
+  type: string
+  required: false
+  label:
+    en_US: From
+  human_description:
+    en_US: Start date, YYYY-MM-DD.
+  llm_description: Start date, YYYY-MM-DD.
+  form: llm
+- name: to_date
+  type: string
+  required: false
+  label:
+    en_US: To
+  human_description:
+    en_US: End date, YYYY-MM-DD.
+  llm_description: End date, YYYY-MM-DD.
+  form: llm
+- name: account_ids
+  type: string
+  required: false
+  label:
+    en_US: Social Account IDs
+  human_description:
+    en_US: 'Comma-separated account IDs to include. Default: all.'
+  llm_description: 'Comma-separated account IDs to include. Default: all.'
+  form: llm
+- name: format
+  type: select
+  required: false
+  label:
+    en_US: Format
+  human_description:
+    en_US: Only this content format.
+  llm_description: Only this content format.
+  form: llm
+  options:
+  - value: image
+    label:
+      en_US: Image
+  - value: short
+    label:
+      en_US: Short
+  - value: text
+    label:
+      en_US: Text
+  - value: video
+    label:
+      en_US: Video
+- name: sort
+  type: select
+  required: false
+  label:
+    en_US: Sort
+  human_description:
+    en_US: How to rank top posts.
+  llm_description: How to rank top posts.
+  form: llm
+  options:
+  - value: typical
+    label:
+      en_US: Typical
+  - value: views
+    label:
+      en_US: Views
+  - value: interactions
+    label:
+      en_US: Interactions
+  - value: recent
+    label:
+      en_US: Recent
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+  human_description:
+    en_US: Number of top posts.
+  llm_description: Number of top posts.
+  form: llm
+  default: 10
+extra:
+  python:
+    source: tools/get_analytics.py

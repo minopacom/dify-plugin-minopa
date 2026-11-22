@@ -1,0 +1,51 @@
+identity:
+  name: upload_media
+  author: minopa
+  label:
+    en_US: Upload Media
+description:
+  human:
+    en_US: Upload an image or video file to the Minopa media library.
+  llm: Uploads an image or video to the Minopa media library and returns the media item. Use its id in media_ids when creating
+    a post. By default it waits until processing finishes (processingStatus PROCESSED).
+parameters:
+- name: file
+  type: file
+  required: true
+  label:
+    en_US: File
+  human_description:
+    en_US: The image or video to upload (JPEG, PNG, GIF, WebP, MP4, WebM, MOV).
+  llm_description: The image or video to upload (JPEG, PNG, GIF, WebP, MP4, WebM, MOV).
+  form: llm
+- name: file_name
+  type: string
+  required: false
+  label:
+    en_US: File Name
+  human_description:
+    en_US: Name for the file in the library. Defaults to the original file name.
+  llm_description: Name for the file in the library. Defaults to the original file name.
+  form: llm
+- name: folder_id
+  type: string
+  required: false
+  label:
+    en_US: Folder ID
+  human_description:
+    en_US: Media folder to put the file in.
+  llm_description: Media folder to put the file in.
+  form: llm
+- name: wait_until_processed
+  type: boolean
+  required: false
+  label:
+    en_US: Wait Until Processed
+  human_description:
+    en_US: Wait (up to about 2 minutes) until Minopa has processed the file.
+  llm_description: Wait (up to about 2 minutes) until Minopa has processed the file.
+  form: form
+  default: true
+extra:
+  python:
+    source: tools/upload_media.py

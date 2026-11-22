@@ -1,0 +1,125 @@
+identity:
+  name: update_post
+  author: minopa
+  label:
+    en_US: Update Post
+description:
+  human:
+    en_US: Change the caption, media, time or other fields of a draft or scheduled post.
+  llm: Updates a draft or scheduled post. Only the given fields change. Published posts cannot be edited.
+parameters:
+- name: post_id
+  type: string
+  required: true
+  label:
+    en_US: Post ID
+  human_description:
+    en_US: ID of the post to update.
+  llm_description: ID of the post to update.
+  form: llm
+- name: caption
+  type: string
+  required: false
+  label:
+    en_US: Caption
+  human_description:
+    en_US: New post text.
+  llm_description: New post text.
+  form: llm
+- name: media_ids
+  type: string
+  required: false
+  label:
+    en_US: Media IDs
+  human_description:
+    en_US: Comma-separated media IDs that replace the current media.
+  llm_description: Comma-separated media IDs that replace the current media.
+  form: llm
+- name: scheduled_time
+  type: string
+  required: false
+  label:
+    en_US: Scheduled Time
+  human_description:
+    en_US: New ISO 8601 date-time with time zone.
+  llm_description: New ISO 8601 date-time with time zone.
+  form: llm
+- name: title
+  type: string
+  required: false
+  label:
+    en_US: Title
+  human_description:
+    en_US: Title. Required for YouTube; optional for Pinterest and LinkedIn articles.
+  llm_description: Title. Required for YouTube; optional for Pinterest and LinkedIn articles.
+  form: llm
+- name: link
+  type: string
+  required: false
+  label:
+    en_US: Link
+  human_description:
+    en_US: Link to attach (Pinterest destination link, Facebook link, Threads link attachment, LinkedIn article URL).
+  llm_description: Link to attach (Pinterest destination link, Facebook link, Threads link attachment, LinkedIn article URL).
+  form: llm
+- name: tags
+  type: string
+  required: false
+  label:
+    en_US: Tags
+  human_description:
+    en_US: Comma-separated tags (YouTube, Pinterest).
+  llm_description: Comma-separated tags (YouTube, Pinterest).
+  form: llm
+- name: board_id
+  type: string
+  required: false
+  label:
+    en_US: Pinterest Board ID
+  human_description:
+    en_US: Pinterest board ID. Required for Pinterest posts.
+  llm_description: Pinterest board ID. Required for Pinterest posts.
+  form: llm
+- name: privacy
+  type: string
+  required: false
+  label:
+    en_US: Privacy
+  human_description:
+    en_US: TikTok privacy level (PUBLIC_TO_EVERYONE, MUTUAL_FOLLOW_FRIENDS, FOLLOWER_OF_CREATOR, SELF_ONLY) or YouTube privacy
+      status (public, unlisted, private). Required for TikTok and YouTube.
+  llm_description: TikTok privacy level (PUBLIC_TO_EVERYONE, MUTUAL_FOLLOW_FRIENDS, FOLLOWER_OF_CREATOR, SELF_ONLY) or YouTube
+    privacy status (public, unlisted, private). Required for TikTok and YouTube.
+  form: llm
+- name: made_for_kids
+  type: boolean
+  required: false
+  label:
+    en_US: 'YouTube: Made for Kids'
+  human_description:
+    en_US: Whether the YouTube video is made for kids. Required for YouTube.
+  llm_description: Whether the YouTube video is made for kids. Required for YouTube.
+  form: llm
+- name: alt_text
+  type: string
+  required: false
+  label:
+    en_US: Alt Text
+  human_description:
+    en_US: Alt text for the images (Instagram, Threads, Pinterest).
+  llm_description: Alt text for the images (Instagram, Threads, Pinterest).
+  form: llm
+- name: platform_fields
+  type: string
+  required: false
+  label:
+    en_US: Extra Platform Fields (JSON)
+  human_description:
+    en_US: 'Any other platform field as a JSON object, for example {"shareToFeed": true}. See the Minopa API reference for
+      field names.'
+  llm_description: 'Any other platform field as a JSON object, for example {"shareToFeed": true}. See the Minopa API reference
+    for field names.'
+  form: llm
+extra:
+  python:
+    source: tools/update_post.py
