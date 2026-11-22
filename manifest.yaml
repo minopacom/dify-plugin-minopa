@@ -29,6 +29,11 @@ meta:
 created_at: 2026-11-22T00:00:00.000000000Z
 privacy: PRIVACY.md
 repo: https://github.com/minopacom/dify-plugin-minopa
+contact: info@minopa.com
+network:
+  domains:
+    - api.minopa.com
+    - "*.minopa.com"
 tags:
   - social
   - productivity
