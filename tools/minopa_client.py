@@ -24,6 +24,7 @@ POST_TYPES = {
     "linkedin": ["TEXT", "IMAGE", "VIDEO", "ARTICLE"],
     "youtube": ["VIDEO", "SHORT"],
     "pinterest": ["IMAGE", "VIDEO"],
+    "telegram": ["TEXT", "MEDIA"],
 }
 
 

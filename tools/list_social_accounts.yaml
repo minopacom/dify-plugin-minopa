@@ -7,7 +7,7 @@ description:
   human:
     en_US: List the social media accounts connected to the Minopa workspace, with their IDs, platform and status.
   llm: Lists the social media accounts connected to Minopa. Call this first to get the account_id needed to create posts.
-    Each account has id, platform (instagram, tiktok, threads, facebookpage, x, linkedin, youtube, pinterest), name and status.
+    Each account has id, platform (instagram, tiktok, threads, facebookpage, x, linkedin, youtube, pinterest, telegram), name and status.
 parameters: []
 extra:
   python:

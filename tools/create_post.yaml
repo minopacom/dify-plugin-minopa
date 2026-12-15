@@ -28,10 +28,10 @@ parameters:
     en_US: Post Type
   human_description:
     en_US: 'Instagram: POST, REEL, STORY. TikTok: VIDEO, PHOTO. Threads: TEXT, IMAGE, VIDEO. Facebook Page: TEXT, PHOTO, REEL,
-      STORY. X: TEXT, IMAGE, VIDEO. LinkedIn: TEXT, IMAGE, VIDEO, ARTICLE. YouTube: VIDEO, SHORT. Pinterest: IMAGE, VIDEO.'
+      STORY. X: TEXT, IMAGE, VIDEO. LinkedIn: TEXT, IMAGE, VIDEO, ARTICLE. YouTube: VIDEO, SHORT. Pinterest: IMAGE, VIDEO. Telegram: TEXT, MEDIA.'
   llm_description: 'Instagram: POST, REEL, STORY. TikTok: VIDEO, PHOTO. Threads: TEXT, IMAGE, VIDEO. Facebook Page: TEXT,
     PHOTO, REEL, STORY. X: TEXT, IMAGE, VIDEO. LinkedIn: TEXT, IMAGE, VIDEO, ARTICLE. YouTube: VIDEO, SHORT. Pinterest: IMAGE,
-    VIDEO.'
+    VIDEO. Telegram: TEXT, MEDIA.'
   form: llm
 - name: caption
   type: string
