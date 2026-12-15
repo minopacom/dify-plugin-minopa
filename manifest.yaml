@@ -5,7 +5,7 @@ name: minopa
 label:
   en_US: Minopa
 description:
-  en_US: Draft, schedule and publish social media posts to Instagram, TikTok, Threads, Facebook, X, LinkedIn, Pinterest and YouTube, upload media and read post analytics with Minopa.
+  en_US: Draft, schedule and publish social media posts to Instagram, TikTok, Threads, Facebook, X, LinkedIn, Pinterest, YouTube and Telegram, upload media and read post analytics with Minopa.
 icon: icon.svg
 icon_dark: icon-dark.svg
 resource:

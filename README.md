@@ -7,7 +7,7 @@
 
 ## Description
 
-[Minopa](https://minopa.com/?utm_source=dify-plugin&utm_medium=readme) is a social media management platform. This plugin lets Dify agents, chatflows and workflows draft, schedule and publish posts to Instagram, TikTok, Threads, Facebook Pages, X, LinkedIn, Pinterest and YouTube, upload images and videos to the Minopa media library, and read post analytics.
+[Minopa](https://minopa.com/?utm_source=dify-plugin&utm_medium=readme) is a social media management platform. This plugin lets Dify agents, chatflows and workflows draft, schedule and publish posts to Instagram, TikTok, Threads, Facebook Pages, X, LinkedIn, Pinterest, YouTube and Telegram, upload images and videos to the Minopa media library, and read post analytics.
 
 ## Tools
 
@@ -50,6 +50,7 @@ Each network has its own required fields. If one is missing, the tool returns Mi
 - **TikTok:** VIDEO or PHOTO; needs **Privacy** (for example `PUBLIC_TO_EVERYONE`).
 - **YouTube:** VIDEO or SHORT; needs a video, **Title**, **Privacy** (`public`, `unlisted`, `private`) and **Made for Kids**.
 - **Pinterest:** IMAGE or VIDEO; needs **Pinterest Board ID**.
+- **Telegram:** TEXT (up to 4096 characters, no media) or MEDIA (1 photo/video or a 2–10 item album; caption up to 1024).
 - **X, LinkedIn, Threads, Facebook Page:** text posts need no media.
 
 Uploaded media must be processed before it can be posted. Upload Media waits for that by default.
